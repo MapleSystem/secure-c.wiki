@@ -11,10 +11,10 @@ This project will utilize the [issues system](../../issues) to design and implem
   * [question](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aquestion)
   * [proposal](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aproposal)
 * **Projects:** An issue should be assigned to a project to help organize the individual components
-  * [Secure-C Design](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+project%3Ase-tools%2Fsecure-c%2F5) - Related to the design of Secure-C itself (not implementation)
-  * [secure-c](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+project%3Ase-tools%2Fsecure-c%2F2) - Related to the design and development of the secure-c tool
-  * [securify](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+project%3Ase-tools%2Fsecure-c%2F3) - Related to the design and development of the securify tool
-  * [Evaluation](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+project%3Ase-tools%2Fsecure-c%2F4) - Related to the evaluation of the Secure-C design and implementation
+  * [Secure-C Design](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/5) - Related to the design of Secure-C itself (not implementation)
+  * [secure-c](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/2) - Related to the design and development of the secure-c tool
+  * [securify](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/3) - Related to the design and development of the securify tool
+  * [Evaluation](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/4) - Related to the evaluation of the Secure-C design and implementation
 
 ## Opening an issue
 
