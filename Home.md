@@ -3,6 +3,6 @@
 This project covers the design and implementation of the secure-c language extensions, designed to provide additional safety guarantees to C code by enhancing the language with annotations and then providing tools to check and act on those annotations.
 
 ## Links
-* [Design]
-* [Tools]
-* [Project Management]
+* [Design](Design)
+* [Tools](Tools)
+* [Project Management](ProjectManagement)
