@@ -1,5 +1,3 @@
-## Tools
-
 There are currently two tools created to implement the secure-c functionality. `secure-c` is the tool that performs static analysis on secure-c code and detects incorrect usage, reports errors and warnings, and potentially performs source-to-source translation to generate C code with additional checks.
 
 `securify` is a tool to help with the transition from existing C code to secure-c. It can analyze C code to identify assumptions currently made in the code, and then insert secure-c annotations into the code based on this analysis.
