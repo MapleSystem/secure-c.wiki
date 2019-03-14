@@ -6,3 +6,4 @@ This project covers the design and implementation of the secure-c language exten
 * [Design](Design)
 * [Tools](Tools)
 * [Project Management](ProjectManagement)
+* [How to build on Linux and Windows](Build)
