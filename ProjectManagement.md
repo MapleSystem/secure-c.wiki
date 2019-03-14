@@ -38,6 +38,7 @@ When opening a new issue, ensure that you:
 * If the issue is invalid, duplicate, or will not be fixed, add the appropriate label, a comment, and close it
 * Else, the issue should (usually) be closed with a Pull Request
 * Write [good commit messages](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53)
+  * Prefix the title with a project identifier, e.g. `[securify] Reverse call-graph order`
   * Include "Fixes #2" to automatically close the issue
 * Open a Pull Request to merge your branch to the main branch, `secure-c`
 * Move the issue to "Awaiting Review" column
