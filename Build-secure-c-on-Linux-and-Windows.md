@@ -12,7 +12,7 @@ cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
 make 
 ```
 
-#### On Windows (with MSVS)
+#### On Windows (with MSVC)
 
 * download [Visual Studio community edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15)
 * install, make sure component "Visual C++" is selected during the installation
