@@ -6,4 +6,4 @@ This project covers the design and implementation of the secure-c language exten
 * [Design](Design)
 * [Tools](Tools)
 * [Project Management](ProjectManagement)
-* [How to build on Linux and Windows](Build)
+* [How to build on Linux and Windows](http://rnd-github-us.huawei.com/se-tools/secure-c/wiki/Build-secure-c-on-Linux-and-Windows)
