@@ -15,7 +15,7 @@ For nullability, the following rules are used to determine if the developer assu
 * If the pointer is initialized with or assigned `NULL`, that pointer is assumed nullable
 * If the pointer is uninitialized, that pointer is assumed nullable
 
-### Installation
+# Installation
 
 Since the tools for Secure-C are implemented as Clang tools, this repository contains a clone of the entire LLVM and Clang repositories. To build, the following steps are recommended:
 
@@ -27,3 +27,55 @@ $ cd build
 $ cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
 $ make secure-c securify
 ```
+
+# Usage
+Both `securify` and `secure-c` are standalone tools based on [LibTooling](https://clang.llvm.org/docs/LibTooling.html). These types of tools use a standard format for specifying command line arguments:
+
+```bash
+$ tool [tool-args] <source-file>... -- [compiler-flags]
+```
+
+## secure-c
+```
+USAGE: secure-c [options] <source0> [... <sourceN>] -- [compiler-flags]
+
+OPTIONS:
+
+Generic Options:
+
+  -help                      - Display available options (-help-hidden for more)
+  -help-list                 - Display list of available options (-help-list-hidden for more)
+  -version                   - Display the version of this program
+```
+For example, to analyze `myfile.c`, adding `../include` to the compilers include path:
+```bash
+$ secure-c myfile.c -- -I../include
+```
+When this command is run, the tool will report any errors detected in `myfile.c`.
+
+## securify
+
+```
+USAGE: securify [options] <source0> [... <sourceN>] -- [compiler-options]
+
+OPTIONS:
+
+Generic Options:
+
+  -help                      - Display available options (-help-hidden for more)
+  -help-list                 - Display list of available options (-help-list-hidden for more)
+  -version                   - Display the version of this program
+
+Secure-C Annotation Insertion Tool:
+
+  -default-nonnull           - When nullability cannot be determined, default to non-null.
+  -default-nullable          - When nullability cannot be determined, default to nullable (default).
+  -overwrite                 - Overwrite the source file with the changes.
+  -params-only               - Only annotate function parameters.
+```
+
+For example, to annotate `myfile.c`, adding `../include` to the compilers include path:
+```bash
+$ securify -overwrite myfile.c -- -I../include
+```
+When this command is run, the tool will insert nullability annotations directly into `myfile.c`.
