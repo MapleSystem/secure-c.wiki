@@ -4,5 +4,5 @@ This project covers the design and implementation of the secure-c language exten
 
 ## Links
 * [Design](Design)
-* [Tools](Tools)
+* [Tools](Tools) (installation and usage)
 * [Project Management](Project-Management)
