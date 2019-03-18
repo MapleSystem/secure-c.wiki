@@ -17,16 +17,31 @@ For nullability, the following rules are used to determine if the developer assu
 
 # Installation
 
-Since the tools for Secure-C are implemented as Clang tools, this repository contains a clone of the entire LLVM and Clang repositories. To build, the following steps are recommended:
+Since the tools for Secure-C are implemented as Clang tools, this repository contains a clone of the entire LLVM and Clang repositories. `cmake` and `python` are required for building.
 
-```bash
-$ git clone git@rnd-github-us.huawei.com:se-tools/secure-c.git
-$ cd secure-c
-$ mkdir build
-$ cd build
-$ cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
-$ make secure-c securify
+## On Linux
+```console
+git clone http://rnd-github-us.huawei.com/se-tools/secure-c.git
+cd secure-c
+mkdir build
+cd build
+cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
+make secure-c securify
 ```
+
+## On Windows (with MSVC)
+
+* Download [Visual Studio community edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15)
+* Install, and make sure that the component, "Visual C++", is selected during the installation
+
+```console
+git clone http://rnd-github-us.huawei.com/se-tools/secure-c.git
+cd secure-c
+mkdir build
+cd build
+cmake -DLLVM_ENABLE_PROJECTS=clang -G "Visual Studio 15 2017" ../llvm  (it takes several minutes to finish)
+```
+Now use Visual Studio to open "build/LLVM.sln". Right click on project `secure-c` or `securify` under `Clang Executables`, and then click `build`. This will build all dependent Clang/LLVM projects and finally `secure-c` or `securify`.
 
 # Usage
 Both `securify` and `secure-c` are standalone tools based on [LibTooling](https://clang.llvm.org/docs/LibTooling.html). These types of tools use a standard format for specifying command line arguments:
