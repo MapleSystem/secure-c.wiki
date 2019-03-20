@@ -38,10 +38,14 @@ When opening a new issue, ensure that you:
 * If the issue is invalid, duplicate, or will not be fixed, add the appropriate label, a comment, and close it
 * Else, the issue should (usually) be closed with a Pull Request
 * Write [good commit messages](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53)
-  * Prefix the title with a project identifier, e.g. `[securify] Reverse call-graph order`
-  * Include "Fixes #2" to automatically close the issue
+  * Separate subject from body with a blank line
+  * Do not end the subject line with a period
+  * Capitalize the subject line and each paragraph
+  * Use the imperative mood in the subject line
+  * Wrap lines at 72 characters
+  * Use the body to explain what and why you have done something. In most cases, you can leave out details about how a change has been made.
+  * Include, e.g. "Fixes #2", at the bottom of the body to automatically close an issue or "See #3" to make sure this commit shows up in an issue.
 * Open a Pull Request to merge your branch to the main branch, `secure-c`
-* Move the issue to "Awaiting Review" column
 
 # Merge Requests
 To maintain a high level of quality, and to improve our own software engineering practices:
@@ -50,7 +54,7 @@ To maintain a high level of quality, and to improve our own software engineering
 * Always use the "Rebase and Merge" option to ensure a clean history
 
 # Coding Requirements
-We should try to follow the [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html#source-code-formatting)
+We should try to follow the [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
 
 Code committed to the secure-c branch must be:
 * Free from errors and warnings during the build process
