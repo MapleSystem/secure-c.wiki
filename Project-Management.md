@@ -69,5 +69,7 @@ To help us comply with the coding requirements and commit message guidelines, I 
 * [pre-commit](http://rnd-github-us.huawei.com/gist/b00901652/e30db55182ce85278e28105dabacae5c)
   Ensure `clang-format` has been run on your code before commiting
 
+To install these, copy to .git/hooks at the base of your repository, then make them executable (`chmod +x commit-msg pre-commit`). Edits are welcome.
+
 # Tasks/Assignments
 The current task assignments are also tracked [here](assignments), as well as in the issues.
