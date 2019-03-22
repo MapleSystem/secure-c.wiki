@@ -37,14 +37,16 @@ When opening a new issue, ensure that you:
 ## Closing an issue
 * If the issue is invalid, duplicate, or will not be fixed, add the appropriate label, a comment, and close it
 * Else, the issue should (usually) be closed with a Pull Request
-* Write [good commit messages](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53)
-  * Separate subject from body with a blank line
-  * Do not end the subject line with a period
-  * Capitalize the subject line and each paragraph
-  * Use the imperative mood in the subject line
-  * Wrap lines at 72 characters
-  * Use the body to explain what and why you have done something. In most cases, you can leave out details about how a change has been made.
-  * Include, e.g. "Fixes #2", at the bottom of the body to automatically close an issue or "See #3" to make sure this commit shows up in an issue.
+* Write [good commit messages](https://chris.beams.io/posts/git-commit/)
+  1. Separate subject from body with a blank line
+  2. Limit the subject line to 50 characters
+  3. Capitalize the subject line
+  4. Do not end the subject line with a period
+  5. Use the imperative mood in the subject line
+  6. Wrap the body at 72 characters
+  7. Use the body to explain what and why vs. how
+  8. Include, e.g. "Resolves: #2", at the bottom of the body to automatically close an issue
+     or "See: #3" to make sure this commit shows up in an issue
 * Open a Pull Request to merge your branch to the main branch, `secure-c`
 
 # Merge Requests
@@ -59,6 +61,13 @@ We should try to follow the [LLVM Coding Standards](https://llvm.org/docs/Coding
 Code committed to the secure-c branch must be:
 * Free from errors and warnings during the build process
 * Formatted with `clang-format` to avoid any style issues
+
+# Git Hooks
+To help us comply with the coding requirements and commit message guidelines, I created these two hooks:
+* [commit-msg](http://rnd-github-us.huawei.com/gist/b00901652/97b11dc5a26d5887ef2b258ad9e88e31)
+  Check your commit message for the above rules
+* [pre-commit](http://rnd-github-us.huawei.com/gist/b00901652/e30db55182ce85278e28105dabacae5c)
+  Ensure `clang-format` has been run on your code before commiting
 
 # Tasks/Assignments
 The current task assignments are also tracked [here](assignments), as well as in the issues.
