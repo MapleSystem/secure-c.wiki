@@ -43,6 +43,20 @@ cmake -DLLVM_ENABLE_PROJECTS=clang -G "Visual Studio 15 2017" ../llvm  (it takes
 ```
 Now use Visual Studio to open "build/LLVM.sln". Right click on project `secure-c` or `securify` under `Clang Executables`, and then click `build`. This will build all dependent Clang/LLVM projects and finally `secure-c` or `securify`.
 
+# Running Unit Tests
+
+Both `secure-c` and `securify` have unit tests to validate their functionality. To run the unit tests:
+```bash
+# secure-c unit tests
+cd $REPO_BASE/clang/tools/secure-c/tests
+./test.sh
+
+# securify unit tests
+cd $REPO_BASE/clang/tools/securify/tests
+./test.sh
+```
+The `test.sh` script will find all tests in the directory and run them. A successful run of the test suite should have 0 failures.
+
 # Usage
 Both `securify` and `secure-c` are standalone tools based on [LibTooling](https://clang.llvm.org/docs/LibTooling.html). These types of tools use a standard format for specifying command line arguments:
 
