@@ -57,3 +57,7 @@ $ secure-c -dump-stats -default-nullable <filename> -- -Wno-nullability-complete
 | bzip2.c      | 51              | 59               | 0                  | 6                |
 | **Total**    | 2781            | 517              | 0                  | 35               |
 
+
+[[/images/bzip2-uses.png|Pointer Uses]]
+
+[[/images/bzip2-analysis.png|Pointer Use Analysis]]
