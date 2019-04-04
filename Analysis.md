@@ -19,7 +19,7 @@ It is interesting to collect some statistics about how well `securify` and `secu
  ----------------------------------------
 ```
 
-The tool counts all pointer accesses in the program and how they are determined to be safe (due to annotations, or analysis), or made safe (via run-time checks inserted). `Duplicates` indicates the number of pointer uses that are actually duplicates of each other (due to macro expansion). `Redundant checks` indicates the number of unnecessary null-checks found in the code. The `-check-redundant` will print warnings with location information for these redundant checks.
+The tool counts all pointer accesses in the program and how they are determined to be safe (due to annotations, or analysis), or made safe (via run-time checks inserted). `Casts` indicates the number of casts from a nullable pointer to a non-null pointer. `Duplicates` indicates the number of pointer uses that are actually duplicates of each other (due to macro expansion). `Redundant checks` indicates the number of unnecessary null-checks found in the code. The `-check-redundant` flag can be used to print warnings with location information for each of these redundant checks.
 
 # `bzip2` Case Study
 
@@ -29,3 +29,18 @@ The tool counts all pointer accesses in the program and how they are determined 
 
 First, we can run `secure-c` over the unmodified `bzip2` code.
 
+```
+$ secure-c -dump-stats -default-nullable <filename> -- -Wno-nullability-completeness -ferror-limit=0
+```
+
+| File | Subscripts | Derefs | Calls | Members | Casts | Total Uses | Errors Reported | Safe by Analysis | Safe by Annotation | Redundant Checks |
+| ---- | ---------- | ------ | ----- | ------- | ----- | ---------- | --------------- | ---------------- | ------------------------- | ---------------- |
+| blocksort.c | 237 | 4      | 0     | 14      | 0     | 255        | 255             | 0 | 0 | 0 |
+| huffman.c | 19    | 0      | 0     | 0       | 0     | 19         | 19              | 0 | 0 | 0 |
+| crctable.c | 0    | 0      | 0     | 0       | 0     | 0          | 0               | 0 | 0 | 0 |
+| randtable.c | 0   | 0      | 0     | 0       | 0     | 0          | 0               | 0 | 0 | 0 |
+| compress.c | 265  | 2      | 0     | 342     | 0     | 609        | 507             | 102 | 0 | 0 |
+| decompress.c | 43 | 41     | 0     | 1240    | 0     | 1324       | 1324            | 0 | 0 | 0 |
+| bzlib.c | 46      | 73     | 0     | 862     | 0     | 981        | 625             | 356 | 0 | 29 |
+| bzip2.c | 23      | 17     | 0     | 70      | 0     | 110        | 51              | 59 | 0 | 6 |
+| **Total** | 633   | 137    | 0     | 2528    | 0     | 3298       | 2781            | 517 | 0 | 35 |
