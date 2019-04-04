@@ -33,14 +33,26 @@ First, we can run `secure-c` over the unmodified `bzip2` code.
 $ secure-c -dump-stats -default-nullable <filename> -- -Wno-nullability-completeness -ferror-limit=0
 ```
 
-| File | Subscripts | Derefs | Calls | Members | Casts | Total Uses | Errors Reported | Safe by Analysis | Safe by Annotation | Redundant Checks |
-| ---- | ---------- | ------ | ----- | ------- | ----- | ---------- | --------------- | ---------------- | ------------------------- | ---------------- |
-| blocksort.c | 237 | 4      | 0     | 14      | 0     | 255        | 255             | 0 | 0 | 0 |
-| huffman.c | 19    | 0      | 0     | 0       | 0     | 19         | 19              | 0 | 0 | 0 |
-| crctable.c | 0    | 0      | 0     | 0       | 0     | 0          | 0               | 0 | 0 | 0 |
-| randtable.c | 0   | 0      | 0     | 0       | 0     | 0          | 0               | 0 | 0 | 0 |
-| compress.c | 265  | 2      | 0     | 342     | 0     | 609        | 507             | 102 | 0 | 0 |
-| decompress.c | 43 | 41     | 0     | 1240    | 0     | 1324       | 1324            | 0 | 0 | 0 |
-| bzlib.c | 46      | 73     | 0     | 862     | 0     | 981        | 625             | 356 | 0 | 29 |
-| bzip2.c | 23      | 17     | 0     | 70      | 0     | 110        | 51              | 59 | 0 | 6 |
-| **Total** | 633   | 137    | 0     | 2528    | 0     | 3298       | 2781            | 517 | 0 | 35 |
+| File | Subscripts | Derefs | Calls | Members | Casts | Total Uses |
+| ---- | ---------- | ------ | ----- | ------- | ----- | ---------- |
+| blocksort.c | 237 | 4      | 0     | 14      | 0     | 255        |
+| huffman.c | 19    | 0      | 0     | 0       | 0     | 19         |
+| crctable.c | 0    | 0      | 0     | 0       | 0     | 0          |
+| randtable.c | 0   | 0      | 0     | 0       | 0     | 0          |
+| compress.c | 265  | 2      | 0     | 342     | 0     | 609        |
+| decompress.c | 43 | 41     | 0     | 1240    | 0     | 1324       |
+| bzlib.c | 46      | 73     | 0     | 862     | 0     | 981        |
+| bzip2.c | 23      | 17     | 0     | 70      | 0     | 110        |
+| **Total** | 633   | 137    | 0     | 2528    | 0     | 3298       |
+
+| File         | Errors Reported | Safe by Analysis | Safe by Annotation | Redundant Checks |
+| ------------ | --------------- | ---------------- | ------------------ | ---------------- |
+| blocksort.c  | 255             | 0                | 0                  | 0                |
+| huffman.c    | 19              | 0                | 0                  | 0                |
+| crctable.c   | 0               | 0                | 0                  | 0                |
+| randtable.c  | 0               | 0                | 0                  | 0                |
+| compress.c   | 507             | 102              | 0                  | 0                |
+| decompress.c | 1324            | 0                | 0                  | 0                |
+| bzlib.c      | 625             | 356              | 0                  | 29               |
+| bzip2.c      | 51              | 59               | 0                  | 6                |
+| **Total**    | 2781            | 517              | 0                  | 35               |
