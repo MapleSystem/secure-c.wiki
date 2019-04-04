@@ -88,6 +88,7 @@ $ securify -i <filename> -- -Wno-nullability-completeness \
 | **Total** | 94 | 201 |
 
 Re-running `secure-c` again as before, we see these new statistics:
+
 | File | Subscripts | Derefs | Calls | Members | Casts | Total Uses |
 | ---- | ---------- | ------ | ----- | ------- | ----- | ---------- |
 | blocksort.c | 237 | 4      | 0     | 14      | 31    | 286        |
