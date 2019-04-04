@@ -43,7 +43,7 @@ $ secure-c -dump-stats -default-nullable <filename> -- -Wno-nullability-complete
 | decompress.c | 43 | 41     | 3     | 1240    | 0     | 1327       |
 | bzlib.c | 46      | 73     | 17    | 862     | 0     | 998        |
 | bzip2.c | 23      | 17     | 0     | 70      | 0     | 110        |
-| **Total** | 633   | 137    | 0     | 2528    | 0     | 3298       |
+| **Total** | 633   | 137    | 20    | 2528    | 0     | 3298       |
 
 | File         | Errors Reported | Safe by Analysis | Safe by Annotation | Redundant Checks |
 | ------------ | --------------- | ---------------- | ------------------ | ---------------- |
@@ -56,3 +56,4 @@ $ secure-c -dump-stats -default-nullable <filename> -- -Wno-nullability-complete
 | bzlib.c      | 642             | 356              | 0                  | 29               |
 | bzip2.c      | 51              | 59               | 0                  | 6                |
 | **Total**    | 2781            | 517              | 0                  | 35               |
+
