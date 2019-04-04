@@ -40,8 +40,8 @@ $ secure-c -dump-stats -default-nullable <filename> -- -Wno-nullability-complete
 | crctable.c | 0    | 0      | 0     | 0       | 0     | 0          |
 | randtable.c | 0   | 0      | 0     | 0       | 0     | 0          |
 | compress.c | 265  | 2      | 0     | 342     | 0     | 609        |
-| decompress.c | 43 | 41     | 0     | 1240    | 0     | 1324       |
-| bzlib.c | 46      | 73     | 0     | 862     | 0     | 981        |
+| decompress.c | 43 | 41     | 3     | 1240    | 0     | 1327       |
+| bzlib.c | 46      | 73     | 17    | 862     | 0     | 998        |
 | bzip2.c | 23      | 17     | 0     | 70      | 0     | 110        |
 | **Total** | 633   | 137    | 0     | 2528    | 0     | 3298       |
 
@@ -52,7 +52,7 @@ $ secure-c -dump-stats -default-nullable <filename> -- -Wno-nullability-complete
 | crctable.c   | 0               | 0                | 0                  | 0                |
 | randtable.c  | 0               | 0                | 0                  | 0                |
 | compress.c   | 507             | 102              | 0                  | 0                |
-| decompress.c | 1324            | 0                | 0                  | 0                |
-| bzlib.c      | 625             | 356              | 0                  | 29               |
+| decompress.c | 1327            | 0                | 0                  | 0                |
+| bzlib.c      | 642             | 356              | 0                  | 29               |
 | bzip2.c      | 51              | 59               | 0                  | 6                |
 | **Total**    | 2781            | 517              | 0                  | 35               |
