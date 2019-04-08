@@ -137,6 +137,10 @@ Finally, we can enable debug mode to see what happens when we allow `secure-c` t
 
 ## Manual Modifications
 
-We should be able to do better than `securify` + `secure-c` by manually inspecting the code to add annotations and null-checks where needed.
+We should be able to do better than `securify` + `secure-c` by manually inspecting the code to add annotations and null-checks where needed. This manual analysis can also be useful to identify areas for improvement in `secure-c` and `securify`.
+
+In `blocksort.c`, `securify` annotated 24 pointers with `_Nonnull` and 5 with `_Nullable`. After manual analysis and adding one initialization, we end up with 29 `_Nonnull` pointers and 0 `_Nullable`. This allows us to reduce the number of run-time checks in this file from 15 down to 7. These remaining checks are all related to structure fields which are only handled very conservatively now. Improvements for this are underway and may be able to reduce this number down to zero.
+
+
 
 **TO BE CONTINUED**
