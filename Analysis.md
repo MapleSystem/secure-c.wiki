@@ -127,11 +127,12 @@ Finally, we can enable debug mode to see what happens when we allow `secure-c` t
 | huffman.c | 0 | 0 |
 | crctable.c | 0 | 0 |
 | randtable.c | 0 | 0 |
-| compress.c | 165 | 0 |
-| decompress.c | 338 | 42 |
-| bzlib.c | 124 | 0 |
+| compress.c | <s>165</s>* 18 | <s>0</s>* 147 |
+| decompress.c | <s>338</s>* 61 | <s>42</s>* 319 |
+| bzlib.c | <s>124</s>* 106 | <s>0</s>* 18 |
 | bzip2.c | 19 | 0 |
-| **Total** | <s>703</s>* 234 | <s>42</s>* 511 |
+| bzlib_private.h | 15 | 0 |
+| **Total** | <s>703</s>* 234 | <s>42</s>* 484 |
 
 `*` *The statistics tracker is currently not able to detect all identical run-time check insertions, so the number of actual run-time checks in the resulting code, 234, is much lower than the reported number, 703.*
 
@@ -139,8 +140,44 @@ Finally, we can enable debug mode to see what happens when we allow `secure-c` t
 
 We should be able to do better than `securify` + `secure-c` by manually inspecting the code to add annotations and null-checks where needed. This manual analysis can also be useful to identify areas for improvement in `secure-c` and `securify`.
 
-In `blocksort.c`, `securify` annotated 24 pointers with `_Nonnull` and 5 with `_Nullable`. After manual analysis and adding one initialization, we end up with 29 `_Nonnull` pointers and 0 `_Nullable`. This allows us to reduce the number of run-time checks in this file from 15 down to 7. These remaining checks are all related to structure fields which are only handled very conservatively now. Improvements for this are underway and may be able to reduce this number down to zero.
+During the manual analysis, we can identify some pointers that were marked nullable by `securify` can actually be marked non-null. This will potentiallyremove later checks on that pointer. The biggest gains typically come from creating temporary non-null pointers, and initializing them with a checked nullable pointer, then replacing future uses of the nullable pointer with the new non-null pointer. This allows us to replace a check at each use with a single check at the initialization of the temporary pointer. A simple example is shown below, re-writing `foo` to `improvedFoo`.
 
+```c
+void readIt(int * _Nonnull a);
+int doSomething(int * _Nonnull x);
 
+int foo(SomeStruct *a) {
+  readIt(a->b);        // check required
+  ...
+  doSomething(a->b);   // check required
+  ...
+  return *(a->b) * x;  // check required
+}
 
-**TO BE CONTINUED**
+int improvedFoo(SomeStruct *a) {
+  int * _Nonnull b = a->b; // check required
+
+  readIt(b);
+  ...
+  doSomething(b);
+  ...
+  return *b * x;
+}
+```
+
+This optimization could eventually be automated by `securify`. In some places, a pointer was inferred to be nullable only because it was not initialized when it was defined. By moving the definition and adding an initializer, it can be marked non-null, avoiding later checks.
+
+Most of the remaining checks in the code are due to weaknesses in `secure-c`'s handling of structure fields, which are handled very conservatively now. We have several enhancements planned to improve this. The chart below shows a comparison of the number of checks in the automated version versus the manual version:
+
+| File | Automated | Manual |
+| ---- | --------- | ------ |
+| blocksort.c | 15 | 7 |
+| huffman.c | 0 | 0 |
+| crctable.c | 0 | 0 |
+| randtable.c | 0 | 0 |
+| compress.c | 18 | 7 |
+| decompress.c | 61 | 12 |
+| bzlib.c | 106 | 25 |
+| bzip2.c | 19 | 12 |
+| bzlib_private.h | 15 | 0 |
+| **Total** | 234 | 63 <span style="color:green">(-73%)</span> |
