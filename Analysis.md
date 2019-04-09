@@ -181,3 +181,16 @@ Most of the remaining checks in the code are due to weaknesses in `secure-c`'s h
 | bzip2.c | 19 | 12 |
 | bzlib_private.h | 15 | 0 |
 | **Total** | 234 | 63 <span style="color:green">(-73%)</span> |
+
+## Effect on Performance
+
+To test the performance effects of the these checks, we use the various versions of bzip2 to zip a tarball of clang, which is 2.9GB unzipped, and 430MB zipped.
+
+| Instance | Time (seconds) | Difference (vs. unmodified) |
+| -------- | --- | ----- |
+| Unmodified | 295.97s | - |
+| Secure-C Checks | 302.41s | <span style="color:red">+2.18%</span> |
+| Securify + Secure-C Checks | 295.49s | <span style="color:green">-0.16%</span> |
+| Manual | 290.16s | <span style="color:green">-1.96%</span> |
+
+*These tests were run on a machine with a 16-core Intel Westmere chip at 1.86GHz with 32GB RAM. Times were calculated using the average of 5 runs. When running, bzip2 is usually occupying 100% of one core.*
