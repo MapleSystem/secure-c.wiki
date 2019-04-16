@@ -167,20 +167,24 @@ int improvedFoo(SomeStruct * _Nonnull a) {
 
 This optimization could eventually be automated by `securify`. In some places, a pointer was inferred to be nullable only because it was not initialized when it was defined. By moving the definition and adding an initializer, it can be marked non-null, avoiding later checks.
 
-Most of the remaining checks in the code are due to weaknesses in `secure-c`'s handling of structure fields, which are handled very conservatively now. We have several enhancements planned to improve this. The chart below shows a comparison of the number of checks in the automated version versus the manual version:
+Most of the remaining checks in the code are due to weaknesses in `secure-c`'s handling of structure fields, which are handled very conservatively now. We have several enhancements planned to improve this.
 
-| File | Automated | Manual |
-| ---- | --------- | ------ |
-| blocksort.c | 15 | 7 |
-| huffman.c | 0 | 0 |
-| crctable.c | 0 | 0 |
-| randtable.c | 0 | 0 |
-| compress.c | 18 | 7 |
-| decompress.c | 61 | 12 |
-| bzlib.c | 106 | 25 |
-| bzip2.c | 19 | 12 |
-| bzlib_private.h | 15 | 0 |
-| **Total** | 234 | 63 <span style="color:green">(-73%)</span> |
+There is also an opportunity to remove more checks by analyzing across call-sites. In the `bzip` code, there is a library which is conservative in checking its parameters, and there is the main code for the `bzip2` tool, which uses the library. Since in this case, we know that this `bzip2` code is the only user of the library, we can check all uses of the library's functions and change some `_Nullable` parameter annotations to `_Nonnull` based on the call-sites. This, in turn, allows us to remove some null checks on those nullable parameters which are now known to be non-null. Doing this inter-procedural analysis allowed us to declare 45 additional pointers as non-null and remove 49 null checks.
+
+The chart below shows a comparison of the number of checks in the automated version versus the manual versions (table values are *Existing checks* + *Inserted checks*):
+
+| File | Automated | Manual | Manual (Inter-procedural) |
+| ---- | --------- | ------ | ------------------------- |
+| blocksort.c | 0 + 15 | 0 + 7 | 0 + 7 |
+| huffman.c | 0 + 0 | 0 + 0 | 0 + 0 |
+| crctable.c | 0 + 0 | 0 + 0 | 0 + 0 |
+| randtable.c | 0 + 0 | 0 + 0 | 0 + 0 |
+| compress.c | 0 + 18 | 0 + 7 | 0 + 7 |
+| decompress.c | 3 + 61 | 3 + 12 | 3 + 12 |
+| bzlib.c | 42 + 106 | 42 + 20 | 18 + 20 |
+| bzip2.c | 15 + 19 | 15 + 11 | 15 + 11 |
+| bzlib_private.h | 0 + 15 | 0 + 0 | 0 + 0 |
+| **Total** | 60 + 234 | 60 + 82 <span style="color:green">(-52%)</span> | 36 + 57 <span style="color:green">(-68%)</span> |
 
 ## Effect on Performance
 
@@ -192,5 +196,6 @@ To test the performance effects of the these checks, we use the various versions
 | Secure-C Checks | 302.41s | <span style="color:red">+2.18%</span> |
 | Securify + Secure-C Checks | 295.49s | <span style="color:green">-0.16%</span> |
 | Manual | 290.16s | <span style="color:green">-1.96%</span> |
+| Manual (with inter-procedural) | 290.37s | <span style="color:green">-1.89%</span> |
 
 *These tests were run on a machine with a 16-core Intel Westmere chip at 1.86GHz with 32GB RAM. Times were calculated using the average of 5 runs. When running, bzip2 is usually occupying 100% of one core.*
