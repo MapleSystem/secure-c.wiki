@@ -195,7 +195,7 @@ To test the performance effects of the these checks, we use the various versions
 | Unmodified | 295.97s | - |
 | Secure-C Checks | 302.41s | <span style="color:red">+2.18%</span> |
 | Securify + Secure-C Checks | 295.49s | <span style="color:green">-0.16%</span> |
-| Manual | 290.16s | <span style="color:green">-1.96%</span> |
-| Manual (with inter-procedural) | 290.37s | <span style="color:green">-1.89%</span> |
+| Manual | 290.62s | <span style="color:green">-1.81%</span> |
+| Manual (with inter-procedural) | 290.85s | <span style="color:green">-1.73%</span> |
 
 *These tests were run on a machine with a 16-core Intel Westmere chip at 1.86GHz with 32GB RAM. Times were calculated using the average of 5 runs. When running, bzip2 is usually occupying 100% of one core.*
