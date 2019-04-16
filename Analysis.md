@@ -140,7 +140,7 @@ Finally, we can enable debug mode to see what happens when we allow `secure-c` t
 
 We should be able to do better than `securify` + `secure-c` by manually inspecting the code to add annotations and null-checks where needed. This manual analysis can also be useful to identify areas for improvement in `secure-c` and `securify`.
 
-During the manual analysis, we can identify some pointers that were marked nullable by `securify` can actually be marked non-null. This will potentiallyremove later checks on that pointer. The biggest gains typically come from creating temporary non-null pointers, and initializing them with a checked nullable pointer, then replacing future uses of the nullable pointer with the new non-null pointer. This allows us to replace a check at each use with a single check at the initialization of the temporary pointer. A simple example is shown below, re-writing `foo` to `improvedFoo`.
+During the manual analysis, we can identify some pointers that were marked nullable by `securify` can actually be marked non-null. This will potentially remove later checks on that pointer. The biggest gains typically come from creating temporary non-null pointers, and initializing them with a checked nullable pointer, then replacing future uses of the nullable pointer with the new non-null pointer. This allows us to replace a check at each use with a single check at the initialization of the temporary pointer. A simple example is shown below, re-writing `foo` to `improvedFoo`.
 
 ```c
 void readIt(int * _Nonnull a);
