@@ -146,7 +146,7 @@ During the manual analysis, we can identify some pointers that were marked nulla
 void readIt(int * _Nonnull a);
 int doSomething(int * _Nonnull x);
 
-int foo(SomeStruct *a) {
+int foo(SomeStruct * _Nonnull a) {
   readIt(a->b);        // check required
   ...
   doSomething(a->b);   // check required
@@ -154,7 +154,7 @@ int foo(SomeStruct *a) {
   return *(a->b) * x;  // check required
 }
 
-int improvedFoo(SomeStruct *a) {
+int improvedFoo(SomeStruct * _Nonnull a) {
   int * _Nonnull b = a->b; // check required
 
   readIt(b);
