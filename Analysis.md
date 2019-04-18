@@ -101,7 +101,7 @@ Re-running `secure-c` again as before, we see these new statistics:
 | bzip2.c | 23      | 17     | 0     | 70      | 10    | 120        |
 | **Total** | 633   | 137    | 20    | 2528    | 160   | 3478       |
 
-| File         | Errors Reported | Safe by Analysis | Safe by Annotation | Redundant Checks |
+| File         | Errors Reported | Safe by Analysis | Safe by Auto-Annotation | Redundant Checks |
 | ------------ | --------------- | ---------------- | ------------------ | ---------------- |
 | blocksort.c  | 15 <span style="color:green">(-94%)</span> | 0                | 271                | 0                |
 | huffman.c    | 0               | 0                | 19                 | 0                |
