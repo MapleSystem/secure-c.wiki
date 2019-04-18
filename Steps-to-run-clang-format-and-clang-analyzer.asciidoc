@@ -4,7 +4,8 @@ cd $PROJECT
 ```
 2. Run clang-format on new changes
 ```bash
-git diff -U0 --no-color HEAD^ | $PROJECT/clang/tools/clang-format/clang-format-diff.py -i -p1
+git diff -U0 --no-color HEAD^ | \
+  $PROJECT/clang/tools/clang-format/clang-format-diff.py -i -p1
 ```
 3. Use `scan-build` to run `cmake` (remember to enable debug mode)
 ```bash
