@@ -9,11 +9,11 @@ git diff -U0 --no-color HEAD^ | \
 ```
 3. Use `scan-build` to run `cmake` (remember to enable debug mode)
 ```bash
-/src/clang/tools/scan-build/bin/scan-build --use-analyzer /usr/bin/clang \
+$PROJECT/clang/tools/scan-build/bin/scan-build --use-analyzer /usr/bin/clang \
   cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
 ```
 4. Build `secure-c` and `securify` using `scan-build`
 ```bash
-/src/clang/tools/scan-build/bin/scan-build --use-analyzer /usr/bin/clang \
+$PROJECT/clang/tools/scan-build/bin/scan-build --use-analyzer /usr/bin/clang \
   --force-analyze-debug-code make secure-c securify
 ```
