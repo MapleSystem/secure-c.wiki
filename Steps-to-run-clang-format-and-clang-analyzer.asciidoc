@@ -1,0 +1,5 @@
+1. cd src (standing for secure-c codebase)
+2. git diff -U0 --no-color HEAD^ | /src/clang/tools/clang-format/clang-format-diff.py -i -p1
+then do remember to enable debug mode and use scan-build from cmake steps
+3. /src/clang/tools/scan-build/bin/scan-build --use-analyzer /usr/bin/clang cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
+4. /src/clang/tools/scan-build/bin/scan-build --use-analyzer /usr/bin/clang  --force-analyze-debug-code make secure-c securify
