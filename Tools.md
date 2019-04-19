@@ -108,3 +108,81 @@ For example, to annotate `myfile.c`, adding `../include` to the compilers includ
 $ securify -overwrite myfile.c -- -I../include
 ```
 When this command is run, the tool will insert nullability annotations directly into `myfile.c`.
+
+## secure-cc
+
+`secure-cc` is a drop-in replacement for a compiler, inserting a call to secure-c to check the code before calling the standard compiler. This tool can directly replace the compiler in your existing build process (e.g. by adding `CC=secure-cc` to your Makefile).
+
+```
+USAGE: secure-cc [options] [compiler options] <source0> [... <sourceN>]
+
+OPTIONS:
+
+  -secure-c-flags="<FLAGS>"    - Flags to be passed through to secure-c
+  -cc=<COMPILER>               - Compiler to be used (default is clang)
+
+REQUIREMENTS
+
+secure-cc relies on the environment variable SECURE_C to be set to the path to the Secure-C repository.
+```
+
+## securify-cc
+
+`securify-cc` is a drop-in replacement for a compiler, inserting a call to `securify` to insert annotations, followed by a call to `secure-c` in debug mode to insert run-time checks, and then calling the standard compiler. This tool can directly replace the compiler in your existing build process (e.g. by adding `CC=secure-cc` to your Makefile).
+
+```
+USAGE: securify-cc [options] [compiler options] <source0> [... <sourceN>]
+
+OPTIONS:
+
+  -secure-c-flags="<FLAGS>"    - Flags to be passed through to secure-c
+  -securify-c-flags="<FLAGS>"  - Flags to be passed through to securify
+  -cc=<COMPILER>               - Compiler to be used (default is clang)
+
+REQUIREMENTS
+
+securify-cc relies on the environment variable SECURE_C to be set to the path to the Secure-C repository.
+```
+
+## Integrating with Build Systems
+
+For legacy code, it may be useful to integrate the `secure-c` (and optionally `securify`) process into the existing build system. The [`secure-cc`](#secure-cc) and [`securify-cc`](#securify-cc) tools have been created to solve this problem, acting as drop-in replacements for your compiler. See their documentation above.
+
+These tools can be called in place of the compiler, for example using the `CC` makefile variable (`CC=securify-cc`). Both of these tools require the `SECURE_C` environment variable to be set to the path to the top-level of the Secure-C repo.
+
+## Integrating with IDEs
+
+When writing new code in Secure-C, it is useful to integrate `secure-c` into the IDE. Since `secure-c` utilized Clang's diagnostics system to report errors, it is handled perfectly with the existing IDE support. This means `secure-c` errors will be underlined in the source editor window with red squigly lines, just like other compiler errors.
+
+[[/images/vscode_integration.png|VSCode Integration]]
+
+This integration is enabled via [tasks](https://code.visualstudio.com/docs/editor/tasks). `secure-cc` can take the place of the compiler in a standard build task to automatically check the Secure-C features, then compile the code. To do this, add the following task to your project (`tasks.json`):
+
+```json
+{
+  // See https://go.microsoft.com/fwlink/?LinkId=733558
+  // for the documentation about the tasks.json format
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "build",
+      "command": "secure-cc",
+      "args": [
+        "-c",
+        "${file}"
+      ],
+      "problemMatcher": {
+				"base": "$gcc",
+				"fileLocation": "absolute"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
+```
+
+That task is setup to be the default build task, so it will be triggered with "Run Build Task" (Ctrl-Shift-B by default) or can be set to run automatically on every save.
