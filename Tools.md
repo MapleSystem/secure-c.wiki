@@ -75,6 +75,20 @@ Generic Options:
   -help                      - Display available options (-help-hidden for more)
   -help-list                 - Display list of available options (-help-list-hidden for more)
   -version                   - Display the version of this program
+
+Secure-C Compiler:
+
+  -check-redundant           - Report redundant null checks.
+  -default-nullable          - Allow unannotated pointers and default to nullable.
+  -dump-stats                - Collect statistics about the analysis.
+  -extra-arg=<string>        - Additional argument to append to the compiler command line
+  -extra-arg-before=<string> - Additional argument to prepend to the compiler command line
+  -i                         - Inplace edit <file>s, if specified.
+  -mode=<value>              - set the mode:
+    =debug                     - Insert run-time checks instead of reporting illegal access or unsafe promotion errors
+    =trust                     - Trust forced promotions (default)
+    =strict                    - Disallow forced promotions
+  -secure-buffer             - Check for proper use of secure buffers.
 ```
 For example, to analyze `myfile.c`, adding `../include` to the compilers include path:
 ```bash
@@ -99,7 +113,7 @@ Secure-C Annotation Insertion Tool:
 
   -default-nonnull           - When nullability cannot be determined, default to non-null.
   -default-nullable          - When nullability cannot be determined, default to nullable (default).
-  -overwrite                 - Overwrite the source file with the changes.
+  -i                         - Inplace edit <file>s, if specified.
   -params-only               - Only annotate function parameters.
 ```
 
