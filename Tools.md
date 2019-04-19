@@ -158,7 +158,7 @@ When writing new code in Secure-C, it is useful to integrate `secure-c` into the
 
 This integration is enabled via [tasks](https://code.visualstudio.com/docs/editor/tasks). `secure-cc` can take the place of the compiler in a standard build task to automatically check the Secure-C features, then compile the code. To do this, add the following task to your project (`tasks.json`):
 
-```json
+```
 {
   // See https://go.microsoft.com/fwlink/?LinkId=733558
   // for the documentation about the tasks.json format
