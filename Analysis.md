@@ -173,18 +173,18 @@ There is also an opportunity to remove more checks by analyzing across call-site
 
 The chart below shows a comparison of the number of checks in the automated version versus the manual versions (table values are *Existing checks* + *Inserted checks*):
 
-| File | Automated | Manual | Manual (Inter-procedural) |
-| ---- | --------- | ------ | ------------------------- |
-| blocksort.c | 0 + 15 | 0 + 7 | 0 + 7 |
-| huffman.c | 0 + 0 | 0 + 0 | 0 + 0 |
-| crctable.c | 0 + 0 | 0 + 0 | 0 + 0 |
-| randtable.c | 0 + 0 | 0 + 0 | 0 + 0 |
-| compress.c | 0 + 18 | 0 + 7 | 0 + 7 |
-| decompress.c | 3 + 61 | 3 + 12 | 3 + 12 |
-| bzlib.c | 42 + 106 | 42 + 20 | 18 + 20 |
-| bzip2.c | 15 + 19 | 15 + 11 | 15 + 11 |
-| bzlib_private.h | 0 + 15 | 0 + 0 | 0 + 0 |
-| **Total** | 60 + 234 | 60 + 82 <span style="color:green">(-52%)</span> | 36 + 57 <span style="color:green">(-68%)</span> |
+| File | *Errors Originally Reported* | Automated | Manual Improvements (Local) | Manual Improvements (Inter-procedural) |
+| ---- | -------------- | --------- | ------ | ------------------------- |
+| blocksort.c | 255 | 0 + 15 | 0 + 7 | 0 + 7 |
+| huffman.c | 19 | 0 + 0 | 0 + 0 | 0 + 0 |
+| crctable.c | 0 | 0 + 0 | 0 + 0 | 0 + 0 |
+| randtable.c | 0 | 0 + 0 | 0 + 0 | 0 + 0 |
+| compress.c | 507 | 0 + 18 | 0 + 7 | 0 + 7 |
+| decompress.c | 1327 | 3 + 61 | 3 + 12 | 3 + 12 |
+| bzlib.c | 642 | 42 + 106 | 42 + 20 | 18 + 20 |
+| bzip2.c | 51 | 15 + 19 | 15 + 11 | 15 + 11 |
+| bzlib_private.h | 0 | 0 + 15 | 0 + 0 | 0 + 0 |
+| **Total** | 2781 | 60 + 234 | 60 + 82 <span style="color:green">(-52%)</span> | 36 + 57 <span style="color:green">(-68%)</span> |
 
 ## Effect on Performance
 
