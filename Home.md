@@ -8,3 +8,4 @@ This project covers the design and implementation of the secure-c language exten
 * [Implementation](Implementation)
 * [Project Management](Project-Management)
 * [Analysis](Analysis)
+* [Tips & Tricks](Tips and Tricks)
