@@ -1,3 +1,7 @@
+* [bzip2 Case Study](#bzip2-case-study)
+* [SQLite3 Case Study](#sqlite3-case-study)
+* [PostgreSQL Case Study](#postgresql11-case-study)
+
 It is interesting to collect some statistics about how well `securify` and `secure-c` work for real programs. The `-dump-stats` flag has been added to `secure-c` to print some statistics collected during analysis. The output from secure-c when this flag is enabled looks like the example below:
 
 ```
@@ -199,3 +203,7 @@ To test the performance effects of the these checks, we use the various versions
 | Manual (with inter-procedural) | 290.85s | <span style="color:green">-1.73%</span> |
 
 *These tests were run on a machine with a 16-core Intel Westmere chip at 1.86GHz with 32GB RAM. Times were calculated using the average of 5 runs. When running, bzip2 is usually occupying 100% of one core.*
+
+# SQLite3 Case Study
+
+# PostgreSQL11 Case Study
