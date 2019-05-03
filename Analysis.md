@@ -138,7 +138,7 @@ Finally, we can enable debug mode to see what happens when we allow `secure-c` t
 | bzlib_private.h | 15 | 0 |
 | **Total** | <s>703</s>* 234 | <s>42</s>* 484 |
 
-`*` *The statistics tracker is currently not able to detect all identical run-time check insertions, so the number of actual run-time checks in the resulting code, 234, is much lower than the reported number, 703.*
+`*` *The statistics tracker is currently not able to detect all identical run-time check insertions, so the number of actual run-time checks in the resulting code, 234, is much lower than the reported number, 703. Now the problem get solved and the numbers are accucate, please ignore the statement*
 
 ## Manual Modifications
 
