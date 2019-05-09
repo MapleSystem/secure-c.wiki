@@ -17,7 +17,7 @@ For nullability, the following rules are used to determine if the developer assu
 
 # Installation
 
-Since the tools for Secure-C are implemented as Clang tools, this repository contains a clone of the entire LLVM and Clang repositories. `cmake` and `python` are required for building.
+Since the tools for Secure-C are implemented as Clang tools, this repository contains a clone of the entire LLVM and Clang repositories. `cmake` and `python` are required for building.  `bats` is required for testing.
 
 ## On Linux
 ```console
