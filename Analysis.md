@@ -138,7 +138,7 @@ Finally, we can enable debug mode to see what happens when we allow `secure-c` t
 | bzlib_private.h | 15 | 0 |
 | **Total** | <s>703</s>* 234 | <s>42</s>* 484 |
 
-`*` *The statistics tracker is currently not able to detect all identical run-time check insertions, so the number of actual run-time checks in the resulting code, 234, is much lower than the reported number, 703. Now the problem get solved and the numbers are accucate, please ignore the statement*
+`*` *The statistics tracker is currently not able to detect all identical run-time check insertions, so the number of actual run-time checks in the resulting code, 234, is much lower than the reported number, 703. Now the problem get solved and the numbers are accurate, please ignore the statement*
 
 ## Manual Modifications
 
@@ -206,4 +206,73 @@ To test the performance effects of the these checks, we use the various versions
 
 # SQLite3 Case Study
 
+## `secure-c` Errors
+
+First, we can run `secure-c` over the unmodified `sqlite3` code.
+
+```
+$ secure-cc "-secure-c-flags= -dump-stats  -default-nullable" -Wno-nullability-completeness -ferror-limit=0 -g -O2 -DSQLITE_OS_UNIX=1 -I. -I/home/albert/src/sql/sqlite3/sqlite/src -I/home/albert/src/sql/sqlite3/sqlite/ext/rtree -I/home/albert/src/sql/sqlite3/sqlite/ext/icu -I/home/albert/src/sql/sqlite3/sqlite/ext/fts3 -I/home/albert/src/sql/sqlite3/sqlite/ext/async -I/home/albert/src/sql/sqlite3/sqlite/ext/session -I/home/albert/src/sql/sqlite3/sqlite/ext/userauth -D_HAVE_SQLITE_CONFIG_H -DBUILD_sqlite -DNDEBUG -I/root/anaconda3/include -DSQLITE_THREADSAFE=1 -DSQLITE_HAVE_ZLIB=1 -DSQLITE_TEMP_STORE=1 -c sqlite3.c  -fPIC -DPIC -o .libs/sqlite3.o
+```
+
+| File | Subscripts | Derefs | Calls | Members | Casts | Total Uses |
+| ---- | ---------- | ------ | ----- | ------- | ----- | ---------- |
+| sqlite3.c | 3504| 1017      | 180     | 18470      | 1     | 23172        |
+
+| File         | Errors Reported | Safe by Analysis | Safe by Annotation | Redundant Checks |
+| ------------ | --------------- | ---------------- | ------------------ | ---------------- |
+| sqlite3.c  | 22880| 2587                | 28                  | 5                |
+
+## `securify` Errors
+could not proceed until issue 143,144 resolved
+
+## Check Insertion
+
+Finally, we can enable debug mode to see what happens when we allow `secure-c` to insert run-time checks in the code for the remaining errors.
+
+| File | Checks Inserted | Duplicate Checks Detected |
+| ---- | --------------- | ---------- |
+| sqlite3.c | 19642 | 884 |
+
+
+`*` *The statistics tracker numbers are accurate now*
+
 # PostgreSQL11 Case Study
+
+## `secure-c` Errors
+
+First, we can run `secure-c` over the unmodified `postgresql11` code.
+
+
+secure-cc -secure-c-flags=" -dump-stats  -default-nullable"  -Wno-nullability-completeness -ferror-limit=0  -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Wendif-labels -Wmissing-format-attribute -Wformat-security -fno-strict-aliasing -fwrapv -Wno-unused-command-line-argument -O2 -DFRONTEND -I../../src/include  -secure-c-flags=" -dump-stats  -default-nullable"  -Wno-nullability-completeness -ferror-limit=0 -D_GNU_SOURCE  -DVAL_CONFIGURE="\"'CC=clang'\"" -DVAL_CC="\"secure-cc\"" -DVAL_CPPFLAGS="\"-secure-c-flags=" -dump-stats -default-nullable" -Wno-nullability-completeness -ferror-limit=0 -D_GNU_SOURCE\"" -DVAL_CFLAGS="\"-secure-c-flags=" -dump-stats  -default-nullable"  -Wno-nullability-completeness -ferror-limit=0  -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Wendif-labels -Wmissing-format-attribute -Wformat-security -fno-strict-aliasing -fwrapv -Wno-unused-command-line-argument -O2\"" -DVAL_CFLAGS_SL="\"-fPIC\"" -DVAL_LDFLAGS="\"-Wl,--as-needed -Wl,-rpath,'/usr/local/pgsql/lib',--enable-new-dtags\"" -DVAL_LDFLAGS_EX="\"\"" -DVAL_LDFLAGS_SL="\"\"" -DVAL_LIBS="\"-lpgcommon -lpgport -lpthread -lz -lreadline -lrt -lcrypt -ldl -lm \""  -c -o base64.o base64.c
+
+and 
+
+
+secure-cc -secure-c-flags=" -dump-stats  -default-nullable"  -Wno-nullability-completeness -ferror-limit=0  -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Wendif-labels -Wmissing-format-attribute -Wformat-security -fno-strict-aliasing -fwrapv -Wno-unused-command-line-argument -O2 -DFRONTEND -I../../src/include  -secure-c-flags=" -dump-stats  -default-nullable"  -Wno-nullability-completeness -ferror-limit=0 -D_GNU_SOURCE  -DVAL_CONFIGURE="\"'CC=clang'\"" -DVAL_CC="\"secure-cc\"" -DVAL_CPPFLAGS="\"-secure-c-flags=" -dump-stats -default-nullable" -Wno-nullability-completeness -ferror-limit=0 -D_GNU_SOURCE\"" -DVAL_CFLAGS="\"-secure-c-flags=" -dump-stats  -default-nullable"  -Wno-nullability-completeness -ferror-limit=0  -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Wendif-labels -Wmissing-format-attribute -Wformat-security -fno-strict-aliasing -fwrapv -Wno-unused-command-line-argument -O2\"" -DVAL_CFLAGS_SL="\"-fPIC\"" -DVAL_LDFLAGS="\"-Wl,--as-needed -Wl,-rpath,'/usr/local/pgsql/lib',--enable-new-dtags\"" -DVAL_LDFLAGS_EX="\"\"" -DVAL_LDFLAGS_SL="\"\"" -DVAL_LIBS="\"-lpgcommon -lpgport -lpthread -lz -lreadline -lrt -lcrypt -ldl -lm \""  -c -o config_info.o config_info.c
+
+| File | Subscripts | Derefs | Calls | Members | Casts | Total Uses |
+| ---- | ---------- | ------ | ----- | ------- | ----- | ---------- |
+| base64.c | 0| 13      | 0     | 0| 0     | 13|
+| config_info.c | 38| 3      | 0     | 0       | 0     | 41         |
+| **Total** | 38| 16| 0| 0| 0     | 54|
+
+| File         | Errors Reported | Safe by Analysis | Safe by Annotation | Redundant Checks |
+| ------------ | --------------- | ---------------- | ------------------ | ---------------- |
+| base64.c  | 0| 0                | 13                  | 0                |
+| config_info.c    | 113              |     0            | 0                  | 0                |
+| **Total**    | 113| 0| 13                | 0|
+
+## `securify` Errors
+could not proceed until issue 143,144 resolved
+
+## Check Insertion
+
+Finally, we can enable debug mode to see what happens when we allow `secure-c` to insert run-time checks in the code for the remaining errors.
+
+| File | Checks Inserted | Duplicate Checks Detected |
+| ---- | --------------- | ---------- |
+| base64.c | 0 | 0 |
+| config_info.c | 0 | 0 |
+| **Total** |  0 | 0 |
+
+`*` *The statistics tracker numbers are accurate now*
