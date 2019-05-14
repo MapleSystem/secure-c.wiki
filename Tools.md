@@ -29,6 +29,13 @@ cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
 make secure-c securify
 ```
 
+During development of checkers, we also need to build clang. Incremental builds of clang can take a significant amount of time. To help with this, change the above cmake command to use shared libraries and only target x86:
+
+```
+cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" -DBUILD_SHARED_LIBS=ON -DLLVM_TARGETS_TO_BUILD=X86 ../llvm
+make -j8 clang
+```
+
 ## On Windows (with MSVC)
 
 * Download [Visual Studio community edition](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=15)
