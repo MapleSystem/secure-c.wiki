@@ -55,6 +55,59 @@ To maintain a high level of quality, and to improve our own software engineering
 * Eventually, we will have CI jobs that run and must pass before anything can be merged
 * Always use the "Rebase and Merge" option to ensure a clean history
 
+## Squashing Commits
+While the code is being reviewed and changes are being made, we will often end up with many commits in the branch, which are actually all related to the same change in the code. To keep the repository clean, once all issues on the pull request have been resolved, the developer should squash related commits into one, and ensure that the commit message [follows our policies](#closing-an-issue). To do this, we can make use of git's interactive rebasing. For example, my branch has the following commits:
+
+```
+$ git log
+commit 1b2dc7dd54031d3c5ee8ed2a3615d9404c5efd05 (HEAD -> vr-checker)
+...
+commit 64556bfac1956cf4c1f42f69a2c70596f65ff9dc
+...
+commit 29e4e82e4197703562eb8c110acd185efee8c11d
+...
+commit 403c0b5cd02cb949dd72942106c1602d048f3a84
+...
+commit ed31b2393db810275fb60257df969affb28bcc50
+...
+commit 4dca8781e73e38c625517d1f94d0b0404430c3a4
+...
+commit e60445c55044dcf6c61edd5d9fb3d629c94d0dac
+```
+
+The last commit shown (e60445c55044dcf6c61edd5d9fb3d629c94d0dac) is unrelated and already in the main branch. The others are all incremental changes to the same feature that I have been working on, and I need to merge them into one. To do that, I will rebase to the commit just before the set of commits I want to squash:
+
+```
+$ git rebase -i e60445c55044dcf6c61edd5d9fb3d629c94d0dac
+ pick 4dca8781e73 Add checker for value_range constraints
+ pick ed31b2393db Attempt using ASTMatchers
+ pick 403c0b5cd02 Get svals for complex expressions
+ pick 29e4e82e419 Fix test
+ pick 64556bfac19 Start creating range conditions
+ pick 1b2dc7dd540 Add static analyzer checker for value-range
+```
+
+In this case, I want to squash all of these into one, so I will change the word 'pick' on each line, except for the first, to 'squash' (or just 's'):
+
+```
+ pick 4dca8781e73 Add checker for value_range constraints
+ squash ed31b2393db Attempt using ASTMatchers
+ squash 403c0b5cd02 Get svals for complex expressions
+ squash 29e4e82e419 Fix test
+ squash 64556bfac19 Start creating range conditions
+ squash 1b2dc7dd540 Add static analyzer checker for value-range
+```
+
+When I save this file, I am presented with the commit message for my new commit, which is a compilation of all of the commit messages that I squashed. I can clean this up to write my final commit message, then save. If I run `git log` again now, I can see that I only have one commit in place of the six originals.
+
+Finally, I need to push this change to the server. Since the server already has all of my old commits, I will need to use a force push:
+
+```
+$ git push -f
+```
+
+Now I can verify in the pull request that there is a single commit and if all is well for the reviewer, the branch can be merged.
+
 # Coding Requirements
 We should try to follow the [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
 
