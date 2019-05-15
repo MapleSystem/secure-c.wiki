@@ -108,6 +108,29 @@ $ git push -f
 
 Now I can verify in the pull request that there is a single commit and if all is well for the reviewer, the branch can be merged.
 
+## Rebasing a Branch
+If there were changes to the main branch (`secure-c`) after you split off your branch, you may need to rebase your branch on top of those changes before it can be merged. To do this:
+
+```
+$ git rebase secure-c
+```
+
+In most cases, git can safely replay your commits on top of the main branch, resulting in output like this:
+
+```
+$ git rebase secure-c
+First, rewinding head to replay your work on top of it...
+Applying: Add static analyzer checker for value-range
+```
+
+If git was unable to perform the rebase automatically, this likely means that there were changes to the same place or near to where your changes need to be applied. In that case, you will need to go into the code and manually resolve any conflicts. I recommend creating another branch as a backup of your changes before attempting to rebase with conflicts, just in case.
+
+Finally, you can push the rebased branch back to the server, using a force push, since you will have changed it:
+
+```
+$ git push -f
+```
+
 # Coding Requirements
 We should try to follow the [LLVM Coding Standards](https://llvm.org/docs/CodingStandards.html)
 
