@@ -86,7 +86,7 @@ Secure-C is an extension to the C language to enhance safety guarantees and dete
 ## Example
 
 ```c
-int __attribute__((value_range(0, 10))) idx = 0;
+int __attribute__((value_range(0, 9))) idx = 0;
 ```
 
 ## Details
@@ -118,8 +118,8 @@ An annotation on a type, as shown above, indicates a constraint on a variable th
 ```c
 int get_val(S s)
   __attribute__((
-    secure_c_in(s.idx, value_range(0, 16)),
-    secure_c_out(get_val, value_range(0, 100))
+    secure_c_in(s.idx, value_range(0, 15)),
+    secure_c_out(get_val, value_range(0, 99))
   )) {
   ...
 }
@@ -457,13 +457,13 @@ In order to ensure safe access to buffers, detect potential arithmetic overflows
 
 ### Annotation
 
-The method of passing value range information from the developer to the tool in the Secure-C language is through the `value_range` annotation. This annotation can be applied as a [type annotation](#type-annotations) to any integer type or a [temporal annotation](#temporal-annotations) on any expression with an integer type. Unannotated integers will have a value range equal to the possible values of the type (e.g. [-32,768 to 32,768) for a `short`).
+The method of passing value range information from the developer to the tool in the Secure-C language is through the `value_range` annotation. This annotation can be applied as a [type annotation](#type-annotations) to any integer type or a [temporal annotation](#temporal-annotations) on any expression with an integer type. Unannotated integers will have a value range equal to the possible values of the type (e.g. [-32,768 to 32,768] for a `short`).
 
 #### Syntax
 
 This annotation takes two parameters:
 1. The minimum value (inclusive) allowed for this integer (integer)
-2. The maximum value (exclusive) allowed for this integer (integer)
+2. The maximum value (inclusive) allowed for this integer (integer)
 
 ```c
 value_range(min, max)
@@ -485,19 +485,19 @@ A value range type annotation can be applied to any integer type.
 
 ##### Function Declaration
 
-In the following example, the `value_range` annotation tells the tool that the parameter `month` is within the range [0, 12):
+In the following example, the `value_range` annotation tells the tool that the parameter `month` is within the range [0, 11]:
 
 ```c
-const char *printMonth(int __attribute__((value_range(0, 12))) month) {
+const char *printMonth(int __attribute__((value_range(0, 11))) month) {
   const char *months[12] = {"January", ..., "December"};
   printf("%s", months[month]);
 }
 ```
 
-In the next example, the `value_range` annotation tells the tool that the return value is in the range [0, 100):
+In the next example, the `value_range` annotation tells the tool that the return value is in the range [0, 99]:
 
 ```c
-int __attribute__((value_range(0, 100))) random100() {
+int __attribute__((value_range(0, 99))) random100() {
   return rand() % 100;
 }
 ```
@@ -507,13 +507,13 @@ int __attribute__((value_range(0, 100))) random100() {
 Local and global integer variables may be declared with the value range type annotation. When annotated with a value range, a variable must be initialized with a valid value within the range:
 
 ```c
-int __attribute__((value_range(-32, 32))) x = 0;
+int __attribute__((value_range(-32, 31))) x = 0;
 ```
 
 The following declaration is incorrect
 
 ```c
-int __attribute__((value_range(-32, 32))) x; // error: x must be initialized
+int __attribute__((value_range(-32, 31))) x; // error: x must be initialized
 ```
 
 ##### Structure Field Declaration
@@ -535,7 +535,7 @@ See [`transient` annotations](#transient-annotation) for special handling of str
 It is also acceptable to declare a value range type using `typedef`:
 
 ```c
-typedef int __attribute__((value_range(0, 26))) LetterIdx;
+typedef int __attribute__((value_range(0, 25))) LetterIdx;
 ```
 
 #### Temporal Annotation
@@ -544,7 +544,7 @@ A temporal value range annotation can be used to ensure that an expression is wi
 
 ```c
 int increment(struct foo s)
-  __attribute__((secure_c_in(s.idx, value_range(0, 10)))) {
+  __attribute__((secure_c_in(s.idx, value_range(0, 9)))) {
   const int key[10] = {3, 15, 7, 23, 11, 8, 88, 9, 72, 64};
   return key[s.idx];
 }
@@ -557,11 +557,11 @@ Sometimes, the tool may not be able to determine statically that a value is defi
 To improve this situation, Secure-C supports forced ranging, in which the developer uses an explicit cast to tell the tool that the range is safe.
 
 ```c
-int __attribute__((value_range(0, 100))) foo(int a, int b) {
+int __attribute__((value_range(0, 99))) foo(int a, int b) {
   int x;
   ...
   // Tool cannot statically determine range of x
-  return (int __attribute__((value_range(0, 100))))x;
+  return (int __attribute__((value_range(0, 99))))x;
 }
 ```
 
@@ -576,7 +576,7 @@ For variables and structure fields with value range type annotations, at any ass
 3. Value range cannot be determined
 
 ```c
-void printMonth(int __attribute__((value_range(0, 12))) month);
+void printMonth(int __attribute__((value_range(0, 11))) month);
 int qux();
 
 void baz() {
@@ -593,7 +593,7 @@ void baz() {
 Value range errors are introduced when static analysis cannot determine if a value is within a required value range. The typical fix to a value range error is to add value range information to the source(s) of the value and/or by introducing a run-time check that the tool can analyze to ensure that the value is in the appropriate range. Alternatively, forced ranging can be used if the overhead of inserting a check is unacceptable and the developer is sure that the value is within the range.
 
 ```c
-void printMonth(int __attribute__((value_range(0, 12))) month);
+void printMonth(int __attribute__((value_range(0, 11))) month);
 int qux();
 
 void baz() {
@@ -602,7 +602,7 @@ void baz() {
 }
 
 // Fix #1: Annotate the source
-int __attribute__((value_range(0, 12))) qux_fix1();
+int __attribute__((value_range(0, 11))) qux_fix1();
 
 void baz() {
   int z = qux_fix1();
@@ -620,7 +620,7 @@ void baz() {
 // Fix #3: Insert forced ranging
 void baz() {
   int z = qux();
-  printMonth((int __attribute__((value_range(0, 12)))z); // forced ranging
+  printMonth((int __attribute__((value_range(0, 11)))z); // forced ranging
 }
 ```
 
@@ -830,7 +830,7 @@ void baz() {
 }
 
 // Fix #1: Annotate the source
-int __attribute__((value_range(0, 10))) qux_fix1();
+int __attribute__((value_range(0, 9))) qux_fix1();
 void baz_fix1() {
   int x[10] = ...
   int z = qux_fix1();
@@ -870,7 +870,7 @@ int foo(int *x, unsigned int length, int a)
 // Fix: Annotate value range
 int foo_fix(int *x, unsigned int length, int a)
   __attribute__((secure_c_in(x, secure_buffer(length)),
-                 secure_c_in(a, value_range(0, length)))) {
+                 secure_c_in(a, value_range(0, length-1)))) {
   int xA = 0;
   xA = x[a];  // ok
   ...
