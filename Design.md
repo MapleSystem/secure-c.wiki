@@ -134,7 +134,7 @@ A temporal annotation, as shown above, can be applied to a function declaration 
 
 In the case of function entry annotations, the information is used in the analysis of the callee and the requirement is checked in the caller. In the case of function exit annotations, the information is used in the analysis of the caller and the requirement is checked in the callee. Because these requirements are checked at a specific program point, the expressions used in the annotations may be any valid expression, not limited to only compile-time constants as are the type annotations.
 
-The target expression of an annotation, `<expr>`, may include references to the function's parameters and global variables. To refer to the return value from the function, use the function name (as shown in the example above).
+The target expression of an annotation, `<expr>`, may include references to the function's parameters and global variables. To refer to the return value from the function, use the function name (as shown in the example above). The annotation can be applied to all elements in an array using the special keyword, `_all_`, for the index (ex. `arr[_all_]`).
 
 # Transient Annotation
 
