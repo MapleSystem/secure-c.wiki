@@ -3,11 +3,11 @@
   - [Syntax](#syntax)
   - [Example](#example)
   - [Details](#details)
-- [Assertion Annotations](#assertion-annotations)
+- [Temporal Annotations](#temporal-annotations)
   - [Syntax](#syntax-1)
   - [Example](#example-1)
   - [Details](#details-1)
-- [Initialization Annotation](#initialization-annotation)
+- [Transient Annotation](#transient-annotation)
   - [Syntax](#syntax-2)
   - [Example](#example-2)
   - [Details](#details-2)
@@ -22,7 +22,7 @@
         - [Variable Declaration](#variable-declaration)
         - [Structure Field Declaration](#structure-field-declaration)
         - [Typedef Declaration](#typedef-declaration)
-      - [Assertion](#assertion)
+      - [Temporal Annotation](#temporal-annotation)
       - [Non-Null Promotion](#non-null-promotion)
         - [Statically Checked Non-Null Promotion](#statically-checked-non-null-promotion)
         - [Forced Non-Null Promotion](#forced-non-null-promotion)
@@ -40,7 +40,7 @@
         - [Variable Declaration](#variable-declaration-1)
         - [Structure Field Declaration](#structure-field-declaration-1)
         - [Typedef Declaration](#typedef-declaration-1)
-      - [Assertion](#assertion-1)
+      - [Temporal Annotation](#temporal-annotation-1)
       - [Forced Ranging](#forced-ranging)
       - [Checking](#checking-1)
         - [How to Fix Violations](#how-to-fix-violations-1)
@@ -54,7 +54,7 @@
         - [Variable Declaration](#variable-declaration-2)
         - [Structure Field Declaration](#structure-field-declaration-2)
         - [Typedef Declaration](#typedef-declaration-2)
-      - [Assertion](#assertion-2)
+      - [Temporal Annotation](#temporal-annotation-2)
       - [Forced Buffer Length](#forced-buffer-length)
       - [Interaction with Nullability](#interaction-with-nullability)
       - [Checking and Bug Detection](#checking-and-bug-detection-1)
@@ -93,16 +93,16 @@ int __attribute__((value_range(0, 10))) idx = 0;
 
 An annotation on a type, as shown above, indicates a constraint on a variable that must hold true throughout its lifetime. This can be thought of as creating a more restrictive type, and then using the type system to enforce it. Because this constraint is not limited to any specific program point, any expressions used in type annotations must be constant expressions. For structures, constant fields within the same structure can be used in the expressions. For function parameters and return values, constant parameters of the same function can be used in the expressions.
 
-# Assertion Annotations
+# Temporal Annotations
 
 ## Syntax
 
 ```
-<assertion-annotation> ::= <func-decl> "__attribute__((" <assertion-list> "))"
-<assertion-list>       ::= <secure-c-annotation> | <secure-c-annotation>, <annotation-list>
-<assertion>            ::= <in-assertion> | <out-assertion>
-<in-assertion>         ::= "secure_c_in" "(" <expr> ", " <annotation-list> ")"
-<out-assertion>        ::= "secure_c_out" "(" <expr> ", " <annotation-list> ")"
+<temporal-annotation>  ::= <func-decl> "__attribute__((" <annotation-list> "))"
+<annotation-list>      ::= <secure-c-annotation> | <secure-c-annotation>, <annotation-list>
+<secure-c-annotation>  ::= <in-annotation> | <out-annotation>
+<in-annotation>        ::= "secure_c_in" "(" <expr> ", " <annotation-list> ")"
+<out-annotation>       ::= "secure_c_out" "(" <expr> ", " <annotation-list> ")"
 <annotation-list>      ::= <annotation> | <annotation> ", " <annotation-list>
 <annotation>           ::= <nullability> | <value-range> | <secure-buffer>
 <nullability>          ::= "non_null" | "nullable"
@@ -127,27 +127,27 @@ int get_val(S s)
 
 ## Details
 
-An assertion annotation, as shown above, can be applied to a function declaration and indicates a property that is true of an expression at a specific program point, function entry (`secure_c_in`) or function exit (`secure_c_out`). This kind of annotation serves two purposes.
+A temporal annotation, as shown above, can be applied to a function declaration and indicates a property that is true of an expression at a specific program point, function entry (`secure_c_in`) or function exit (`secure_c_out`). This kind of annotation serves two purposes.
 
 1. Provide information to help with analysis
 2. Define a requirement to be checked
 
-In the case of function entry assertions, the information is used in the analysis of the callee and the requirement is checked in the caller. In the case of function exit assertions, the information is used in the analysis of the caller and the requirement is checked in the callee. Because these requirements are checked at a specific program point, the expressions used in the annotations may be any valid expression, not limited to only compile-time constants as are the type annotations.
+In the case of function entry annotations, the information is used in the analysis of the callee and the requirement is checked in the caller. In the case of function exit annotations, the information is used in the analysis of the caller and the requirement is checked in the callee. Because these requirements are checked at a specific program point, the expressions used in the annotations may be any valid expression, not limited to only compile-time constants as are the type annotations.
 
-The target expression of an assertion, `<expr>`, may include references to the function's parameters and global variables. To refer to the return value from the function, use the function name (as shown in the example above).
+The target expression of an annotation, `<expr>`, may include references to the function's parameters and global variables. To refer to the return value from the function, use the function name (as shown in the example above).
 
-# Initialization Annotation
+# Transient Annotation
 
 ## Syntax
 
 ```
-<init-annotation>      ::= <var-decl> "__attribute__((initing))"
+<transient-annotation>      ::= <var-decl> "__attribute__((transient))"
 ```
 
 ## Example
 
 ```c
-List *l __attribute__((initing));
+List *l __attribute__((transient));
 ```
 
 ## Details
@@ -174,12 +174,12 @@ struct foo *createFoo(unsigned length) {
 }
 ```
 
-To resolve this issue, Secure-C defines an additional attribute, `initing`, which indicates that the annotated variable is in the process of being initialized and the type annotations may be relaxed. When this variable "escapes", the type annotations are verified. "Escaping" in this case includes assignment to another variable, passing to a function call, or returning from the function.
+To resolve this issue, Secure-C defines an additional attribute, `transient`, which indicates that the annotated variable is in the process of being initialized and the type annotations may be relaxed. When this variable "escapes", the type annotations are verified. "Escaping" in this case includes assignment to another variable, passing to a function call, or returning from the function.
 
 ```c
 // Fixed version
 struct foo *createFoo(unsigned length) {
-  struct foo *f __attribute__((initing));
+  struct foo *f __attribute__((transient));
   f = (struct foo *)malloc(sizeof(struct foo));
   if (f == NULL) {
     return NULL;
@@ -201,7 +201,7 @@ The core concept of the nullability feature is to enable the checker tool to gua
 
 ### Annotations
 
-The method of passing nullability information from the developer to the tool in Secure-C is through the `non_null` and `nullable` annotations. These annotations can be applied as a [type annotation](#type-annotations) to any pointer type or an [assertion annotation](#assertion-annotations) on any expression with a pointer type. Unannotated pointers (ex. `char *`) can either be disallowed, or set to default to either non-null or nullable. By default, unannotated pointers will be considered nullable.
+The method of passing nullability information from the developer to the tool in Secure-C is through the `non_null` and `nullable` annotations. These annotations can be applied as a [type annotation](#type-annotations) to any pointer type or a [temporal annotation](#temporal-annotations) on any expression with a pointer type. Unannotated pointers (ex. `char *`) can either be disallowed, or set to default to either non-null or nullable. By default, unannotated pointers will be considered nullable.
 
 #### Syntax
 
@@ -214,7 +214,7 @@ nullable
 
 #### Semantics and Guarantees
 
-A pointer with a `non_null` annotated type indicates that the pointer may not point to any null value throughout its lifetime. A `non_null` assertion on an expression indicates that the expression must evaluate to a valid pointer at the specified program location. There are three modes to exploit this semantic property (selected with the command line flag `-mode=(debug|trust|strict)`).
+A pointer with a `non_null` annotated type indicates that the pointer may not point to any null value throughout its lifetime. A temporal `non_null` annotation on an expression indicates that the expression must evaluate to a valid pointer at the specified program location. There are three modes to exploit this semantic property (selected with the command line flag `-mode=(debug|trust|strict)`).
 
 | Checking Mode    | Behavior                                                                                      | Guarantee                                                                                                                      |
 | ---------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -259,7 +259,7 @@ float * __attribute__((non_null)) x; // error: x must be initialized
 
 ##### Structure Field Declaration
 
-If a structure field is known to always be non-null, it can also be declared with a non-null type annotation. See [`initing` annotations](#initing-annotation) for special handling of structure initialization.
+If a structure field is known to always be non-null, it can also be declared with a non-null type annotation. See [`transient` annotations](#transient-annotation) for special handling of structure initialization.
 
 ##### Typedef Declaration
 
@@ -269,9 +269,9 @@ It is also acceptable to declare a nullability type using `typedef`:
 typedef int * __attribute__((non_null)) NonNullIntPtr;
 ```
 
-#### Assertion
+#### Temporal Annotation
 
-A nullability assertion can be used to ensure that an expression is non-null upon entry to or exit from a function.
+A temporal nullability annotation can be used to ensure that an expression is non-null upon entry to or exit from a function.
 
 ```c
 int increment(struct foo * __attribute__((non_null)) s)
@@ -351,7 +351,7 @@ A non-null compatible expression is one of:
   - An expression explicitly promoted to a non-null pointer type
 - The address of an lvalue (i.e. the address-of operator, &)
 - A constant array (array to pointer decay)
-- An expression annotated with a non-null assertion
+- An expression annotated with a temporal non-null annotation
 - An expression that can be implicitly promoted to a non-null pointer type (see above)
 - An expression that has been force-promoted to non-null
 
@@ -457,7 +457,7 @@ In order to ensure safe access to buffers, detect potential arithmetic overflows
 
 ### Annotation
 
-The method of passing value_range information from the developer to the tool in the Secure-C language is through the `value_range` annotation. This annotation can be applied as a [type annotation](#type-annotations) to any integer type or an [assertion annotation](#assertion-annotations) on any expression with an integer type. Unannotated integers will have a value range equal to the possible values of the type (e.g. [-32,768 to 32,768) for a `short`).
+The method of passing value range information from the developer to the tool in the Secure-C language is through the `value_range` annotation. This annotation can be applied as a [type annotation](#type-annotations) to any integer type or a [temporal annotation](#temporal-annotations) on any expression with an integer type. Unannotated integers will have a value range equal to the possible values of the type (e.g. [-32,768 to 32,768) for a `short`).
 
 #### Syntax
 
@@ -471,7 +471,7 @@ value_range(min, max)
 
 #### Semantics and Guarantees
 
-An integer with a `value_range` annotated type indicates that its value must always be within the specified range throughout its lifetime. A `value_range` assertion on an expression indicates that the expression must evaluate to a value within the specified range at that program point. There are three modes to exploit this semantic property.
+An integer with a `value_range` annotated type indicates that its value must always be within the specified range throughout its lifetime. A temporal `value_range` annotation on an expression indicates that the expression must evaluate to a value within the specified range at that program point. There are three modes to exploit this semantic property.
 
 | Checking Mode    | Behavior                                                                                            | Guarantee                                                                                                                 |
 | ---------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -528,7 +528,7 @@ struct Number {
 }
 ```
 
-See [`initing` annotations](#initing-annotation) for special handling of structure initialization.
+See [`transient` annotations](#transient-annotation) for special handling of structure initialization.
 
 ##### Typedef Declaration
 
@@ -538,9 +538,9 @@ It is also acceptable to declare a value range type using `typedef`:
 typedef int __attribute__((value_range(0, 26))) LetterIdx;
 ```
 
-#### Assertion
+#### Temporal Annotation
 
-A value range assertion can be used to ensure that an expression is within some range upon entry to or exit from a function.
+A temporal value range annotation can be used to ensure that an expression is within some range upon entry to or exit from a function.
 
 ```c
 int increment(struct foo s)
@@ -569,7 +569,7 @@ In _debug_ mode, this forced ranging will insert a run-time check in the code to
 
 #### Checking
 
-For variables and structure fields with value range type annotations, at any assignment, the value range of the right-hand side expression is checked to verify that can be statically proven to be within the required range. Similar checking is done at call-sites when binding arguments to function parameters with value range annotations, and for assertions on function entry and exit. This value range checking may result in one of three types of errors:
+For variables and structure fields with value range type annotations, at any assignment, the value range of the right-hand side expression is checked to verify that it can be statically proven to be within the required range. Similar checking is done at call-sites when binding arguments to function parameters with value range type annotations, and for temporal annotations on function entry and exit. This value range checking may result in one of three types of errors:
 
 1. Value is outside of the valid range
 2. Value may be outside of the valid range
@@ -633,7 +633,7 @@ One of the leading causes of security problems in software is the buffer overflo
 
 ### Annotation
 
-The method of passing buffer length information from the developer to the tool in the Secure-C language is through the `secure_buffer` annotation. This annotation can be applied as a [type annotation](#type-annotations) to any pointer type or an [assertion annotation](#assertion-annotations) on any expression with a pointer type. Unannotated pointers will be assumed to point to a single element (length of 1).
+The method of passing buffer length information from the developer to the tool in the Secure-C language is through the `secure_buffer` annotation. This annotation can be applied as a [type annotation](#type-annotations) to any pointer type or a [temporal annotation](#temporal-annotations) on any expression with a pointer type. Unannotated pointers will be assumed to point to a single element (length of 1).
 
 #### Syntax
 
@@ -709,9 +709,9 @@ It is also acceptable to declare a secure-buffer type using `typedef`:
 typedef int * __attribute__((secure_buffer(100))) IntBuf100;
 ```
 
-#### Assertion
+#### Temporal Annotation
 
-A secure-buffer assertion can be used to ensure that an expression points to a range of a specific size upon entry to or exit from a function.
+A temporal secure-buffer annotation can be used to ensure that an expression points to a range of a specific size upon entry to or exit from a function.
 
 ```c
 int sum(foo *f, int len) __attribute__((secure_c_in(f->buf, secure_buffer(len)))) {
@@ -763,7 +763,7 @@ int bar(int * __attribute__((secure_buffer(length))) buf,
 
 ##### Checking
 
-For variables and structure fields with secure-buffer annotations, at any assignment, the buffer length of the right-hand side expression is checked to verify that it can be used safely with the length specified in the annotation of the left-hand side. Similar checking is done at call-sites when binding arguments to function parameters with secure-buffer annotations, and for assertions on function entry and exit. This checking may result in one of three types of errors:
+For variables and structure fields with secure-buffer annotations, at any assignment, the buffer length of the right-hand side expression is checked to verify that it can be used safely with the length specified in the annotation of the left-hand side. Similar checking is done at call-sites when binding arguments to function parameters with secure-buffer annotations, and for temporal annotations on function entry and exit. This checking may result in one of two types of errors:
 
 1. Buffer length is invalid
 2. Buffer length cannot be determined
