@@ -98,8 +98,8 @@ An annotation on a type, as shown above, indicates a constraint on a variable th
 ## Syntax
 
 ```
-<temporal-annotation>  ::= <func-decl> "__attribute__((" <annotation-list> "))"
-<annotation-list>      ::= <secure-c-annotation> | <secure-c-annotation>, <annotation-list>
+<temporal-annotation>  ::= <func-decl> "__attribute__((" <sc-annotation-list> "))"
+<sc-annotation-list>   ::= <secure-c-annotation> | <secure-c-annotation>, <sc-annotation-list>
 <secure-c-annotation>  ::= <in-annotation> | <out-annotation>
 <in-annotation>        ::= "secure_c_in" "(" <expr> ", " <annotation-list> ")"
 <out-annotation>       ::= "secure_c_out" "(" <expr> ", " <annotation-list> ")"
