@@ -696,7 +696,7 @@ If a structure field is known to always point to a buffer with a specific length
 
 ```c
 struct S {
-  const int length
+  const int length;
   int __attribute__((secure_buffer(length))) buf;
 }
 ```
@@ -773,8 +773,8 @@ Buffer lengths can be determined from one of three sources:
 1. Pointing to a static array
    ```c
    int arr[256];
-   int *buf = arr;       // length is 256
-   int *part = &arr[192] // length is 64 (256 - 192)
+   int *buf = arr;        // length is 256
+   int *part = &arr[192]; // length is 64 (256 - 192)
    ```
 2. Annotations on called functions
    ```c
@@ -832,7 +832,7 @@ void baz() {
 // Fix #1: Annotate the source
 int __attribute__((value_range(0, 9))) qux_fix1();
 void baz_fix1() {
-  int x[10] = ...
+  int x[10] = ...;
   int z = qux_fix1();
   ...
   bar(x, z);    // safe based on analysis
@@ -840,7 +840,7 @@ void baz_fix1() {
 
 // Fix #2: Insert a check to enable static analysis
 void baz() {
-  int x[10] = ...
+  int x[10] = ...;
   int z = qux();
   ...
   if (z > 0 && z <= 10)
