@@ -53,12 +53,3 @@
    1. assume() and assure() for expressing API specification; investigate formal verification and other uses of these type of API contracts
    1. others
 
-## Assignments
-
-* Peng: Design work on 1, a-d
-* Brice: Design and implementation work on 1a-d
-* Chris: Adversarial review on 1, a-d; 2a (containers and data structures)
-* Xuejun: 2b (memory management); implementation work on 1 as needed
-* Ganesha: 2c (concurrency)
-* Long: 1.iv (mixed mode), 3 (safety checks)
-* Sharon: 4 (exploratory language features)

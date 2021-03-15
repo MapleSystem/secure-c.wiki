@@ -629,7 +629,7 @@ Note that fix #1 is preferred, since it provides value range information to all 
 ## Secure-Buffers
 
 ### Motivation
-One of the leading causes of security problems in software is the buffer overflow, where a program writes beyond the boundaries of a buffer, overwriting adjacent memory, or reads beyond the boundaries of a buffer, potentially exposing sensitive data. When programming in C, it is standard practice to pass a pointer to a buffer into a function and assume that it will be used correctly. Huawei's secure coding guidelines require that a length be passed as an additional parameter whenever a buffer is passed into a function (Rule 1.3.1), but this information is unknown to the compiler, so no automatic checking can be performed.
+One of the leading causes of security problems in software is the buffer overflow, where a program writes beyond the boundaries of a buffer, overwriting adjacent memory, or reads beyond the boundaries of a buffer, potentially exposing sensitive data. When programming in C, it is standard practice to pass a pointer to a buffer into a function and assume that it will be used correctly. Secure coding guidelines require that a length be passed as an additional parameter whenever a buffer is passed into a function, but this information is unknown to the compiler, so no automatic checking can be performed.
 
 ### Annotation
 

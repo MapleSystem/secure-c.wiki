@@ -5,16 +5,16 @@ The `secure-c` branch is the main branch for our work. `master` is in sync with 
 This project will utilize the [issues system](../../issues) to design and implement all features. Please keep all discussions documented in the appropriate issue to maximize discussion and retain all information.
 
 * **Labels:** An issue should be tagged with one or more labels to clarify the type of issue
-  * [bug](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Abug)
-  * [enhancement](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aenhancement)
-  * [design](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Adesign)
-  * [question](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aquestion)
-  * [proposal](http://rnd-github-us.huawei.com/se-tools/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aproposal)
+  * [bug](https://github.com/MapleSystem/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Abug)
+  * [enhancement](https://github.com/MapleSystem/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aenhancement)
+  * [design](https://github.com/MapleSystem/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Adesign)
+  * [question](https://github.com/MapleSystem/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aquestion)
+  * [proposal](https://github.com/MapleSystem/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Aproposal)
 * **Projects:** An issue should be assigned to a project to help organize the individual components
-  * [Secure-C Design](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/5) - Related to the design of Secure-C itself (not implementation)
-  * [secure-c](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/2) - Related to the design and development of the secure-c tool
-  * [securify](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/3) - Related to the design and development of the securify tool
-  * [Evaluation](http://rnd-github-us.huawei.com/se-tools/secure-c/projects/4) - Related to the evaluation of the Secure-C design and implementation
+  * [Secure-C Design](https://github.com/MapleSystem/secure-c/projects/5) - Related to the design of Secure-C itself (not implementation)
+  * [secure-c](https://github.com/MapleSystem/secure-c/projects/2) - Related to the design and development of the secure-c tool
+  * [securify](https://github.com/MapleSystem/secure-c/projects/3) - Related to the design and development of the securify tool
+  * [Evaluation](https://github.com/MapleSystem/secure-c/projects/4) - Related to the evaluation of the Secure-C design and implementation
 
 ## Opening an issue
 
@@ -140,9 +140,9 @@ Code committed to the secure-c branch must be:
 
 # Git Hooks
 To help us comply with the coding requirements and commit message guidelines, I created these two hooks:
-* [commit-msg](http://rnd-github-us.huawei.com/gist/b00901652/97b11dc5a26d5887ef2b258ad9e88e31)
+* [commit-msg](https://gist.github.com/fw-brice/f2256be3fd44e188761338fbcafeee50)
   Check your commit message for the above rules
-* [pre-commit](http://rnd-github-us.huawei.com/gist/b00901652/e30db55182ce85278e28105dabacae5c)
+* [pre-commit](https://gist.github.com/fw-brice/ff27aa18645498f5fa86c77c7bf4ea2a)
   Ensure `clang-format` has been run on your code before commiting
 
 To install these, copy to .git/hooks at the base of your repository, then make them executable (`chmod +x commit-msg pre-commit`). Edits are welcome.
