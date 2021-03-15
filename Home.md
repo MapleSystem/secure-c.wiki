@@ -9,3 +9,4 @@ This project covers the design and implementation of the secure-c language exten
 * [Project Management](Project-Management)
 * [Analysis](Analysis)
 * [Tips & Tricks](Tips-And-Tricks)
+* [Discord for Discussion](https://discord.gg/uMzQuD88ub)
