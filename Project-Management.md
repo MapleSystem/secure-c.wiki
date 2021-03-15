@@ -2,7 +2,7 @@
 The `secure-c` branch is the main branch for our work. `master` is in sync with upstream. All development should be done on a new branch and then submitted with a pull request to merge to `secure-c`.
 
 # Issues
-This project will utilize the [issues system](../../issues) to design and implement all features. Please keep all discussions documented in the appropriate issue to maximize discussion and retain all information.
+This project will utilize the [issues system](../issues) to design and implement all features. Please keep all discussions documented in the appropriate issue to maximize discussion and retain all information.
 
 * **Labels:** An issue should be tagged with one or more labels to clarify the type of issue
   * [bug](https://github.com/MapleSystem/secure-c/issues?q=is%3Aopen+is%3Aissue+label%3Abug)
