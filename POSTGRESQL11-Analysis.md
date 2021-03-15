@@ -33,4 +33,3 @@ First, we can run `secure-c` over the unmodified `postgresql11` code.
 $ secure-c -dump-stats -default-nullable <filename> -- \
 -Wno-nullability-completeness -ferror-limit=0
 ```
-I posted the check result of secure-c for sqlite3 [here](http://10.213.39.60:8080/sqlite3+pg.zip)
