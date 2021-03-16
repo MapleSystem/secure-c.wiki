@@ -21,7 +21,7 @@ Since the tools for Secure-C are implemented as Clang tools, this repository con
 
 ## On Linux
 ```console
-git clone http://rnd-github-us.huawei.com/se-tools/secure-c.git
+git clone git@github.com:MapleSystem/secure-c.git
 cd secure-c
 mkdir build
 cd build
@@ -42,7 +42,7 @@ make -j8 clang
 * Install, and make sure that the component, "Visual C++", is selected during the installation
 
 ```console
-git clone http://rnd-github-us.huawei.com/se-tools/secure-c.git
+git clone git@github.com:MapleSystem/secure-c.git
 cd secure-c
 mkdir build
 cd build
